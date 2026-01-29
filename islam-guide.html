@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>هل تبحث عن الحق؟</title>
+<style>
+body{
+ font-family:Tahoma;
+ background:#f3f4f6;
+ direction:rtl;
+ text-align:center;
+}
+.box{
+ max-width:800px;
+ margin:auto;
+ background:white;
+ padding:25px;
+ border-radius:14px;
+}
+button{
+ padding:12px 20px;
+ margin:8px;
+ font-size:16px;
+ cursor:pointer;
+ border-radius:8px;
+ border:none;
+}
+button.option{
+ display:block;
+ width:100%;
+ background:#eef2f7;
+}
+button.option:hover{background:#dbeafe;}
+.hidden{display:none;}
+.note{
+ margin-top:15px;
+ color:#1d4ed8;
+ font-weight:bold;
+}
+.whatsapp{
+ background:#25D366;
+ color:white;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<!-- اللغة -->
+<div id="lang">
+<h2>Welcome | مرحبًا</h2>
+<p>اختر اللغة</p>
+<button onclick="start()">العربية</button>
+</div>
+
+<!-- الأسئلة -->
+<div id="quiz" class="hidden">
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="explain" class="note"></p>
+<button id="nextBtn" onclick="next()" class="hidden">التالي</button>
+</div>
+
+<!-- القرار -->
+<div id="decision" class="hidden">
+<h3>بناءً على إجاباتك</h3>
+<p>
+الإسلام يقدّم فهمًا واضحًا للحياة والخالق والغاية من الوجود.
+</p>
+<h4>هل ترغب في الدخول في الإسلام؟</h4>
+<button onclick="yes()">نعم</button>
+<button onclick="no()">لا</button>
+</div>
+
+<!-- نعم -->
+<div id="yesBox" class="hidden">
+<h3>✨ مرحبًا بك في الإسلام</h3>
+<p>
+1️⃣ نطق الشهادتين:<br>
+أشهد أن لا إله إلا الله وأشهد أن محمدًا رسول الله<br><br>
+2️⃣ الاغتسال<br>
+3️⃣ تعلم الصلاة<br>
+4️⃣ تعلّم الأساسيات خطوة بخطوة
+</p>
+<p>📞 <b>+966558581144</b></p>
+<button class="whatsapp" onclick="wa()">📲 تواصل واتساب</button>
+</div>
+
+<!-- لا -->
+<div id="noBox" class="hidden">
+<h3>نحترم اختيارك 🌸</h3>
+<p>
+يسعدنا التواصل معك للإجابة عن أي سؤال
+</p>
+<p>📞 <b>+966558581144</b></p>
+<button class="whatsapp" onclick="wa()">📲 تواصل واتساب</button>
+</div>
+
+</div>
+
+<script>
+let index=0;
+let answered=false;
+
+let data=[
+{
+ q:"هل تؤمن بوجود خالق لهذا الكون؟",
+ options:["نعم","غير متأكد","لا"],
+ explain:[
+  "الإسلام يقوم على الإيمان بإله واحد خلق كل شيء.",
+  "الإسلام يدعوك للتفكر للوصول لليقين.",
+  "الإسلام يوضح أن الخلق يدل على الخالق."
+ ]
+},
+{
+ q:"هل تعتقد أن للحياة هدفًا ومعنى؟",
+ options:["نعم","أحيانًا","لا"],
+ explain:[
+  "الإسلام يوضح أن الغاية هي عبادة الله وعمارة الأرض.",
+  "الإسلام يربط المعنى بمعرفة الخالق.",
+  "الإسلام يجيب عن سؤال الغاية بوضوح."
+ ]
+},
+{
+ q:"هل ترى أن الخالق يترك الناس بلا هداية؟",
+ options:["لا","غير متأكد","نعم"],
+ explain:[
+  "الإسلام يوضح أن الله أرسل الرسل لهداية البشر.",
+  "الإسلام يوضح أن الهداية رحمة من الله.",
+  "الإسلام يثبت أن الرسالات جاءت لهداية الإنسان."
+ ]
+},
+{
+ q:"هل تؤمن أن العبادة يجب أن تكون للخالق وحده؟",
+ options:["نعم","غير متأكد","لا"],
+ explain:[
+  "هذا أساس التوحيد في الإسلام.",
+  "الإسلام يدعو لعبادة الله وحده.",
+  "الإسلام يرفض عبادة أي مخلوق."
+ ]
+},
+{
+ q:"هل تعتقد بوجود حياة بعد الموت؟",
+ options:["نعم","غير متأكد","لا"],
+ explain:[
+  "الإسلام يربط الحياة بالآخرة والعدالة الإلهية.",
+  "الإسلام يوضح الحكمة من الحساب.",
+  "الإسلام يبين أن الدنيا ليست النهاية."
+ ]
+},
+{
+ q:"هل تحب أن تكون علاقتك مع الله مباشرة بلا وسيط؟",
+ options:["نعم","لا أعلم","لا"],
+ explain:[
+  "الإسلام يجعل العلاقة مباشرة بين العبد وربه.",
+  "الإسلام لا يحتاج وسطاء.",
+  "الإسلام يحرر الإنسان من التبعية للبشر."
+ ]
+}
+];
+
+function start(){
+ document.getElementById("lang").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ show();
+}
+
+function show(){
+ answered=false;
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("explain").innerText="";
+ let q=data[index];
+ document.getElementById("question").innerText=q.q;
+ let html="";
+ q.options.forEach((o,i)=>{
+  html+=`<button class="option" onclick="choose(${i})">${o}</button>`;
+ });
+ document.getElementById("options").innerHTML=html;
+}
+
+function choose(i){
+ if(answered) return;
+ answered=true;
+ document.getElementById("explain").innerText=data[index].explain[i];
+ document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function next(){
+ index++;
+ if(index>=data.length){
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("decision").classList.remove("hidden");
+ }else{
+  show();
+ }
+}
+
+function yes(){
+ document.getElementById("decision").classList.add("hidden");
+ document.getElementById("yesBox").classList.remove("hidden");
+}
+
+function no(){
+ document.getElementById("decision").classList.add("hidden");
+ document.getElementById("noBox").classList.remove("hidden");
+}
+
+function wa(){
+ window.open("https://wa.me/966558581144?text=السلام%20عليكم%20أرغب%20بمعرفة%20المزيد%20عن%20الإسلام");
+}
+</script>
+
+</body>
+</html>
